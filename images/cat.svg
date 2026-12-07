@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="walking" width="40" height="24" viewBox="0 0 40 24" shape-rendering="crispEdges">
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      #walking:target .near-paws,#walking:target .far-paws{animation:stride .32s steps(1,end) infinite}
+      #walking:target .far-paws{animation-delay:-.16s}
+      #walking:target .body{animation:bob .32s steps(1,end) infinite}
+      @keyframes stride{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+      @keyframes bob{50%{transform:translateY(-1px)}}
+    }
+  </style>
+  <path fill="#514a5b" opacity=".22" d="M6 22h28v1H6z"/>
+  <g class="far-paws" fill="#5e5364"><path d="M13 16h3v4h2v2h-5zM25 15h3v5h2v2h-5z"/></g>
+  <g class="near-paws" fill="#302d3c"><path d="M10 15h4v4h-1v2h2v1h-5zM24 15h3v6h2v1h-5z"/></g>
+  <g class="body" fill="#302d3c">
+    <path d="M12 12H8v-2H6V7H5V4H3v1H2v4h1v3h2v2h3v2h5z"/>
+    <path d="M9 12h2v-2h3V9h10V8h3v8h-3v2H12v-1H9z"/>
+    <path d="M23 2h2v1h1v1h2v1h2V4h1V3h1V2h2v8h1v2h2v2h-2v1h-2v1h-8v-2h-2z"/>
+    <path fill="#827185" d="M12 11h3v-1h5v1h-5v1h-3z"/>
+    <path fill="#dd9c9e" d="M24 4h1v1h1v1h-2zM32 4h1v2h-2V5h1z"/>
+    <path fill="#ffdf8b" d="M27 8h2v2h-2zM32 8h2v2h-2z"/>
+    <path fill="#d89a99" d="M34 11h2v1h-2z"/>
+    <path fill="#e38d79" d="M24 14h9v1h-1v1h-7v-1h-1z"/>
+    <path fill="#ffdf8b" d="M29 16h2v2h-2z"/>
+  </g>
+</svg>

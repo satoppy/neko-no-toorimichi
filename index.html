@@ -14,8 +14,8 @@
     .bar,.brand,.score,.controls,button{display:flex;align-items:center}
     .bar{min-height:65px;justify-content:space-between;gap:12px}
     .brand{gap:10px;font-size:.98rem;font-weight:800;letter-spacing:.04em}
-    .brand canvas{width:32px;height:28px}
-    canvas{image-rendering:pixelated}
+    .brand img{width:32px;height:28px}
+    .brand img,.art,.walker img,button img{image-rendering:pixelated}
     .score{gap:8px;font-size:.8125rem;font-weight:700;white-space:nowrap}
     .score .label{color:var(--muted)}
     .digits{font-family:ui-monospace,Consolas,monospace;font-size:1.13rem;letter-spacing:.06em}
@@ -28,15 +28,8 @@
     .art{width:100%;height:100%;display:block;object-fit:cover}
     .walker{position:absolute;bottom:7%;left:16%;width:clamp(84px,12vw,124px);line-height:0;pointer-events:none}
     .walker[hidden]{display:none}
-    .walker svg{display:block;width:100%;height:auto}
-    .walker.leftward svg{transform:scaleX(-1)}
-    @media(prefers-reduced-motion:no-preference){
-      .walking .near-paws,.walking .far-paws{animation:stride .32s steps(1,end) infinite}
-      .walking .far-paws{animation-delay:-.16s}
-      .walking .body{animation:bob .32s steps(1,end) infinite}
-      @keyframes stride{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
-      @keyframes bob{50%{transform:translateY(-1px)}}
-    }
+    .walker img{display:block;width:100%;height:auto}
+    .walker.leftward img{transform:scaleX(-1)}
     figcaption{min-height:43px;padding:7px 19px;display:flex;align-items:center;gap:11px;border-top:2px solid var(--ink);font-size:.875rem;font-weight:650;letter-spacing:.04em}
     .status-icon{color:#766482;font:700 1.05rem monospace}
     .controls{justify-content:center;margin-top:27px}
@@ -45,209 +38,37 @@
     button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
     button:focus-visible{outline:3px solid #685196;outline-offset:6px}
     button[aria-disabled="true"]{background:#e4d8ed;cursor:default}
-    button canvas{width:23px;height:23px}
-    @media(max-width:620px){.wrap{width:calc(100% - 32px)}.bar{min-height:55px}.brand{gap:6px;font-size:.875rem}.score{gap:4px;font-size:.75rem}.brand canvas{width:26px;height:23px}.scenery{aspect-ratio:1.78}.art{object-position:53% center}.intro p{max-width:21em;margin:10px auto 23px}.board{border-radius:9px}.controls{margin-top:24px}figcaption{padding:8px 11px;font-size:.8125rem}.walker{bottom:9%}}
+    button img{width:23px;height:23px}
+    @media(max-width:620px){.wrap{width:calc(100% - 32px)}.bar{min-height:55px}.brand{gap:6px;font-size:.875rem}.score{gap:4px;font-size:.75rem}.brand img{width:26px;height:23px}.scenery{aspect-ratio:1.78}.art{object-position:53% center}.intro p{max-width:21em;margin:10px auto 23px}.board{border-radius:9px}.controls{margin-top:24px}figcaption{padding:8px 11px;font-size:.8125rem}.walker{bottom:9%}}
     @media(prefers-reduced-motion:reduce){button:active{transform:none}}
   </style>
 </head>
 <body>
   <header><div class="bar wrap">
-    <div class="brand"><canvas id="logo" width="16" height="14" aria-hidden="true"></canvas>さとっぴーホーム</div>
+    <div class="brand"><img src="images/cat-logo.png" width="16" height="14" alt="">さとっぴーホーム</div>
     <div class="score" title="このページを開いてから出会った猫"><span class="label">出会った猫</span><span class="digits" id="count">01</span><span>匹</span></div>
   </div></header>
   <main class="wrap">
     <div class="intro"><h1>猫のとおりみち</h1><p>ボタンを押すと、ときどき猫が路地を横切ります。</p></div>
     <figure class="board">
       <div class="scenery" id="street">
-        <canvas class="art" id="art" width="512" height="171" role="img" aria-label="瓦屋根の家と緑の日よけのお店が並ぶ、晴れた午後の路地"></canvas>
+        <img class="art" src="images/street.png" width="512" height="171" alt="瓦屋根の家と緑の日よけのお店が並ぶ、晴れた午後の路地">
         <div class="walker" id="walker">
-          <svg viewBox="0 0 40 24" role="img" aria-label="赤い首輪の黒猫" shape-rendering="crispEdges">
-            <path fill="#514a5b" opacity=".22" d="M6 22h28v1H6z"/>
-            <g class="far-paws" fill="#5e5364"><path d="M13 16h3v4h2v2h-5zM25 15h3v5h2v2h-5z"/></g>
-            <g class="near-paws" fill="#302d3c"><path d="M10 15h4v4h-1v2h2v1h-5zM24 15h3v6h2v1h-5z"/></g>
-            <g class="body" fill="#302d3c">
-              <path d="M12 12H8v-2H6V7H5V4H3v1H2v4h1v3h2v2h3v2h5z"/>
-              <path d="M9 12h2v-2h3V9h10V8h3v8h-3v2H12v-1H9z"/>
-              <path d="M23 2h2v1h1v1h2v1h2V4h1V3h1V2h2v8h1v2h2v2h-2v1h-2v1h-8v-2h-2z"/>
-              <path fill="#827185" d="M12 11h3v-1h5v1h-5v1h-3z"/>
-              <path fill="#dd9c9e" d="M24 4h1v1h1v1h-2zM32 4h1v2h-2V5h1z"/>
-              <path fill="#ffdf8b" d="M27 8h2v2h-2zM32 8h2v2h-2z"/>
-              <path fill="#d89a99" d="M34 11h2v1h-2z"/>
-              <path fill="#e38d79" d="M24 14h9v1h-1v1h-7v-1h-1z"/>
-              <path fill="#ffdf8b" d="M29 16h2v2h-2z"/>
-            </g>
-          </svg>
+          <img src="images/cat.svg" width="40" height="24" alt="赤い首輪の黒猫">
         </div>
       </div>
       <figcaption><span class="status-icon" aria-hidden="true">›</span><span id="status" role="status" aria-live="polite">路地の左手で、黒猫がこちらを見ています。</span></figcaption>
     </figure>
-    <div class="controls"><button id="call" type="button"><canvas id="paw" width="12" height="12" aria-hidden="true"></canvas>猫を呼んでみる</button></div>
+    <div class="controls"><button id="call" type="button"><img src="images/paw.png" width="12" height="12" alt="">猫を呼んでみる</button></div>
   </main>
   <script>
   (() => {
     'use strict';
     const el = id => document.getElementById(id);
-    const ink = '#3c3749';
-    function stamp(id, rows, colors) {
-      const c = el(id).getContext('2d');
-      c.clearRect(0,0,c.canvas.width,c.canvas.height);
-      rows.forEach((row,y) => [...row].forEach((key,x) => {
-        if (colors[key]) { c.fillStyle=colors[key]; c.fillRect(x,y,1,1); }
-      }));
-    }
-    stamp('logo', ['................','..##........##..','..###......###..','..####....####..','..############..','.##############.','.##############.','.###oo####oo###.','.###oo####oo###.','######.##.######','.######..######.','..############..','....########....','................'], {'#':ink,o:'#fff6df'});
-    stamp('paw', ['............','...##..##...','...##..##...','.##......##.','.##..##..##.','....####....','...######...','..########..','..########..','...##..##...','............','............'], {'#':ink});
-    const ctx = el('art').getContext('2d');
-    const rect = (x,y,w,h,c) => {ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
-    // Rasterise the illustration on a small, fixed grid so every edge stays crisp.
-    function line(x,y,ex,ey,c) {
-      const dx=Math.abs(ex-x),sx=x<ex?1:-1,dy=-Math.abs(ey-y),sy=y<ey?1:-1;
-      let err=dx+dy;
-      for (;;) {
-        rect(x,y,1,1,c);
-        if(x===ex&&y===ey) break;
-        const e=2*err;
-        if(e>=dy){err+=dy;x+=sx}
-        if(e<=dx){err+=dx;y+=sy}
-      }
-    }
-    function poly(points,c) {
-      const ys=points.map(p=>p[1]);
-      for(let y=Math.min(...ys);y<=Math.max(...ys);y++){
-        const hits=[];
-        for(let i=0;i<points.length;i++){
-          const [x1,y1]=points[i], [x2,y2]=points[(i+1)%points.length];
-          if((y1<=y&&y2>y)||(y2<=y&&y1>y)) hits.push(x1+(y-y1)*(x2-x1)/(y2-y1));
-        }
-        hits.sort((a,b)=>a-b);
-        for(let i=0;i+1<hits.length;i+=2) rect(Math.ceil(hits[i]),y,Math.ceil(hits[i+1])-Math.ceil(hits[i]),1,c);
-      }
-    }
-    let seed=124;
-    const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
-    function cloud(x,y,s) {
-      const parts=[[0,8,43,3],[5,5,29,5],[10,2,14,6],[15,0,8,4],[26,4,10,5],[36,7,7,3]];
-      parts.forEach(([a,b,w,h])=>rect(x+a*s,y+b*s,w*s,h*s,'#fff4d9'));
-      rect(x+4*s,y+11*s,31*s,s,'#dce7dc');rect(x+39*s,y+5*s,6*s,s,'#f4efd8');
-    }
-    function crown(x,y,r,colors) {
-      poly([[x-r,y],[x-r+3,y-6],[x-r+8,y-7],[x-r+9,y-11],[x-2,y-13],[x+5,y-14],[x+10,y-9],[x+r-1,y-7],[x+r+2,y-1],[x+r,y+6],[x+3,y+9],[x-r+4,y+7]],colors[0]);
-      for(let i=0;i<r*2;i++) {
-        const dx=rand(r*2)-r,dy=rand(16)-10;
-        if(Math.abs(dx)/r+Math.abs(dy)/16<1.35) rect(x+dx,y+dy,2+rand(5),1+rand(3),colors[1+rand(colors.length-1)]);
-      }
-    }
-    function windowFrame(x,y,w,h) {
-      rect(x,y,w,h,'#6a6877');rect(x+2,y+2,w-4,h-4,'#92adbb');
-      poly([[x+2,y+h-4],[x+w-6,y+2],[x+w-3,y+2],[x+6,y+h-3]],'#b0c7c8');
-      rect(x+Math.floor(w/2),y+1,2,h-2,'#f2dabb');rect(x-1,y+h,w+2,2,'#aa938d');
-    }
-    function tileRoof(x,y,w,h) {
-      const top=x+13;
-      poly([[top,y],[x+w-11,y],[x+w,y+h],[x,y+h]],'#5d7286');
-      for(let yy=3;yy<h;yy+=4) {
-        const left=Math.ceil(x+13*(1-yy/h)), right=Math.floor(x+w-11*(1-yy/h));
-        rect(left, y+yy,right-left,1,'#8ea4ad');
-        for(let xx=left+4;xx<right-1;xx+=9) rect(xx,y+yy-1,3,1,'#acbaba');
-      }
-      rect(x+12,y-1,w-22,2,'#788d9b');rect(x,y+h,w,3,'#465567');rect(x+2,y+h+3,w-3,2,'#b3a298');
-    }
-    const green=['#54796c','#719679','#8dad7f','#adc390'];
-    function planter(x,y,w,h) {
-      rect(x+2,y,w-4,h,'#ac766b');rect(x,y-1,w,3,'#d79c7e');rect(x+3,y+2,w-7,1,'#edb38f');
-      for(let i=0;i<w;i+=3){
-        const ht=3+rand(6);
-        rect(x+i+1,y-ht-1,2,ht,'#688673');rect(x+i,y-ht,3,2,'#8aa578');
-      }
-    }
-    rect(0,0,512,171,'#afd1e2');
-    rect(0,47,512,21,'#bedae2');rect(0,68,512,44,'#d0dfdd');
-    cloud(18,9,2);cloud(172,19,1);cloud(260,4,2);cloud(440,19,1);
-    // Hills, rooftops and the narrow lane leading into the distance.
-    poly([[0,95],[45,79],[79,82],[133,68],[153,71],[186,60],[210,68],[239,59],[249,60],[280,48],[297,52],[325,67],[344,62],[380,74],[415,60],[452,64],[512,49],[512,125],[0,125]],'#9db6b3');
-    poly([[0,100],[93,83],[132,92],[190,74],[212,77],[238,68],[255,76],[280,69],[303,78],[330,65],[370,82],[421,70],[512,76],[512,123],[0,123]],'#89a69e');
-    for(let x=0;x<512;x+=14+rand(9)){
-      const y=84+rand(11), w=15+rand(11);
-      rect(x,y,w,28,'#e6d2b9');poly([[x-2,y],[x+5,y-4],[x+w-3,y-4],[x+w+3,y]],'#8e9197');
-      rect(x+3,y+5,4,6,'#9badae');rect(x+w-8,y+6,4,5,'#989e9b');
-    }
-    rect(0,113,512,58,'#c0b7b7');
-    poly([[222,109],[248,109],[271,138],[166,138]],'#d3c7ba');
-    line(229,110,200,131,'#eee0cb');
-    for(let i=0;i<26;i++) crown(125+rand(84),103+rand(9),7+rand(7),green);
-    for(let i=0;i<15;i++) crown(269+rand(49),103+rand(9),8+rand(6),green);
-    // The near houses use warm plaster, timber joinery and blue glazed tiles.
-    rect(94,76,69,49,'#ead6b9');rect(147,76,16,49,'#c5b4a6');
-    tileRoof(86,62,85,12);windowFrame(102,84,19,18);windowFrame(127,84,14,18);
-    rect(98,107,48,17,'#d0b8a3');rect(107,110,14,14,'#947f77');
-    rect(-9,54,96,74,'#f1dfc1');rect(62,54,25,74,'#cebca7');
-    tileRoof(-18,28,113,24);
-    windowFrame(3,68,27,23);windowFrame(36,68,18,23);windowFrame(66,69,13,21);
-    rect(0,96,89,4,'#827e85');rect(0,100,87,3,'#b09a89');
-    for(let x=2;x<85;x+=7)rect(x,108,3,14,'#b7a493');
-    rect(85,63,2,61,'#8e8d8e');rect(84,81,4,2,'#aba49c');
-    // A tiled garden wall with plants peeking over it.
-    rect(0,111,173,20,'#b6b4ae'); rect(0,108,175,4,'#858e91');
-    for(let y=113;y<131;y+=6){
-      rect(0,y+5,173,1,'#a39f9c');
-      for(let x=(y%2)*7+(y===119?8:0);x<173;x+=16)rect(x,y,1,5,'#a3a2a0');
-    }
-    for(let x=4;x<173;x+=22){rect(x,111,4,20,'#c4beb2');rect(x-1,107,6,3,'#979da0')}
-    for(let i=0;i<11;i++) crown(-5+i*10,104+rand(4),8+rand(4),green);
-    // A shop with a striped canvas awning and an upstairs balcony.
-    rect(305,58,101,70,'#f2dcba');rect(385,58,21,70,'#d8b99f');
-    tileRoof(295,43,117,13);windowFrame(314,66,23,17);windowFrame(345,66,27,17);
-    rect(310,82,67,5,'#b09e91');rect(310,82,67,1,'#6e7580');
-    for(let x=312;x<377;x+=6)rect(x,75,1,8,'#707a7e');
-    rect(310,74,67,2,'#828d8b');
-    rect(312,102,63,25,'#856f67');rect(315,105,17,20,'#9eb6b1');rect(335,105,17,15,'#a5bdb3');
-    rect(355,104,16,23,'#685c5d');rect(357,106,12,15,'#9aada7');rect(357,118,2,1,'#eee1bb');
-    for(let i=0;i<9;i++){
-      const x=308+i*8, shade=i%2?'#f4e3c4':'#79a59b', edge=i%2?'#d9c5ac':'#618b84';
-      poly([[x,90],[x+8,90],[x+5,99],[x-3,99]],shade);rect(x-3,99,8,3,edge);rect(x-2,102,6,1,edge);
-    }
-    planter(307,126,14,5);planter(375,126,15,5);
-    rect(403,46,109,84,'#ebcaad');rect(403,46,14,84,'#d3b49e');tileRoof(394,26,137,18);
-    windowFrame(424,55,29,21); windowFrame(466,55,29,21);
-    rect(416,83,96,4,'#aa9284');rect(420,87,92,41,'#e4c6a7');windowFrame(432,94,39,23);
-    rect(478,91,20,37,'#a18a78');rect(481,93,13,21,'#b3bbb1');
-    // A small drinks vending machine beside the shop.
-    rect(279,102,14,28,'#b17073');rect(280,101,12,28,'#e4968d');rect(281,103,10,12,'#d8e1d3');
-    for(let row=0;row<2;row++) for(let col=0;col<3;col++)rect(282+3*col,105+5*row,2,3,['#729aa6','#d89872','#7d9987'][col]);
-    rect(287,117,4,2,'#816d71');rect(282,124,7,3,'#725f66');
-    // Utility wires sag between poles, drawn a pixel at a time.
-    function wire(x1,y1,x2,y2,sag,color){
-      let last=y1;
-      for(let x=x1+1;x<=x2;x++){const t=(x-x1)/(x2-x1), y=Math.round(y1+(y2-y1)*t+4*sag*t*(1-t));line(x-1,last,x,y,color);last=y}
-    }
-    const pole='#736f79';
-    rect(105,16,4,115,pole);rect(106,16,1,115,'#9b9292');rect(98,24,19,2,pole);rect(100,20,2,5,pole);rect(112,20,2,5,pole);
-    rect(108,34,6,11,'#8d9193');rect(109,36,3,6,'#aeb0a8');
-    rect(248,69,2,45,'#87888c');rect(243,73,11,1,'#87888c');
-    rect(397,7,4,123,pole);rect(398,8,1,121,'#a29791');rect(389,15,22,2,pole);
-    for(const x of [391,399,407]){rect(x,11,2,5,pole);rect(x-1,10,3,2,'#939b9c')}
-    for(let i=0;i<2;i++){
-      wire(-6,7+i*4,101,21+i*4,4,'#777786');wire(101,21+i*4,392,11+i*4,16,'#777786');wire(392,11+i*4,518,4+i*5,8,'#777786');
-    }
-    wire(112,25,249,72,5,'#93919a'); wire(249,72,401,25,8,'#93919a');
-    // Foreground pavement keeps the walking silhouette easy to see.
-    rect(0,131,512,5,'#dfd5c7');rect(0,136,512,2,'#aaa2a5');rect(0,138,512,33,'#c2bdc2');
-    for(let x=2;x<512;x+=19)rect(x,134,1,2,'#bab0ac');
-    rect(0,141,512,1,'#dbd2cb');
-    for(let i=0;i<150;i++)rect(rand(512),143+rand(28),1+rand(4),1,['#cec8c7','#d1cac8','#b6b1b8'][rand(3)]);
-    rect(66,151,19,2,'#a5a2ac');rect(69,150,13,1,'#aeabb2');rect(69,153,13,1,'#b3aeb5');
-    for(let x=69;x<82;x+=3)rect(x,151,1,1,'#cbc5c6');
-    // Trees at the edges frame the street, with light on their outer leaves.
-    rect(487,76,5,54,'#8e8076');line(489,93,479,80,'#8e8076');
-    for(const [x,y,r] of [[478,68,14],[501,59,18],[489,47,16],[515,77,14],[470,62,11]])crown(x,y,r,green);
-    planter(462,126,16,5);planter(499,126,16,5);
-    // Small birds on the telephone wire.
-    const bird=(x,y)=>{rect(x,y,5,2,'#666875');rect(x+3,y-2,2,3,'#666875');rect(x-1,y-1,2,1,'#666875');rect(x+2,y+2,1,1,'#666875')};
-    bird(191,30);bird(201,30);
-
     const misses=['……。','風が通り抜けました。','遠くで、小鳥の声がします。','今日ものんびりした路地です。'];
     let count=1, busy=false, missIndex=0;
     const button=el('call'),status=el('status'),walker=el('walker'),street=el('street');
+    const cat = walker.querySelector('img');
     button.addEventListener('click',()=>{
       if(busy)return;
       const firstWalk=!walker.hidden;
@@ -259,7 +80,7 @@
       if(!firstWalk) el('count').textContent=String(++count).padStart(2,'0');
       status.textContent=reduced?'あっ、猫がこちらを見ています。':'あっ、猫が通ります。';
       walker.classList.toggle('leftward',leftward);
-      walker.classList.toggle('walking',!reduced);
+      cat.src = reduced ? 'images/cat.svg' : 'images/cat.svg#walking';
       const restingPosition=firstWalk ? walker.offsetLeft/street.clientWidth : 0.5;
       walker.hidden=false;
       walker.style.left='0';
