@@ -2,7 +2,7 @@
 
 A tiny browser game set on a pixel-art street in Japan. A black cat with a red collar is waiting on the left. See how many cats you can meet.
 
-[Play the game on satoppy.com](https://satoppy.com/)
+[Play the game](https://neko.satoppy.com/)
 
 ![A pixel-art street with tiled roofs, a striped shop awning, and two birds on a wire.](images/street.png)
 
